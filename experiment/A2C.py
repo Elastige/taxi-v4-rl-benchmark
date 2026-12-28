@@ -1,0 +1,46 @@
+import gymnasium as gym
+import torch
+from torch import nn
+from train import train
+import agent
+from evaluate import evaluate
+
+
+def main():
+    torch.set_num_threads(1)
+    torch.set_num_interop_threads(1)
+    env = gym.make('Taxi-v4', is_rainy=True, rainy_probability=0.8,
+                   fickle_passenger=True, fickle_probability=0.3, render_mode="rgb_array")
+    exp_name = "A2C"
+
+    exp_agent = train(
+        env=env,
+        agent_cls=agent.A2C,
+        episode=10000,
+        video_period=1000,
+        seed=19,
+        exp_name=exp_name,
+        alpha_actor=0.003,
+        alpha_critic=0.003,
+        gamma=0.999,
+        actor_layers=(64, 64),
+        critic_layers=(32, 32),
+        activator=nn.GELU,
+        allow_entropy_regularize=False,
+        update_step=1,
+    )
+
+    exp_agent.actor_model.eval()
+    exp_agent.critic_model.eval()
+    evaluate(
+        env=env,
+        agent=exp_agent,
+        episode=50000,
+        seed=119,
+        exp_name=exp_name,
+        video_period=10000,
+    )
+
+
+if __name__ == "__main__":
+    main()
