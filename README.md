@@ -1,6 +1,8 @@
 # Taxi-v4 Reinforcement Learning
 
-Course project comparing tabular and neural reinforcement learning algorithms on Gymnasium's Taxi-v4.
+Course project of Principles and Applications of Reinforcement Learning (ISEE3115M, 2026Winter) at Zhejiang University.
+
+This project compares tabular and neural reinforcement learning algorithms on Gymnasium's Taxi-v4.
 
 ## Getting started
 
